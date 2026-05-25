@@ -1,5 +1,6 @@
-// Single place to change the backend URL
-export const API_BASE = 'http://localhost:8000'
+// Backend URL — set VITE_API_BASE at build time for production deployments.
+// Falls back to localhost for local development.
+export const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000'
 
 // Agent metadata — display names, icons, descriptions shown in the panel
 export const AGENTS = [

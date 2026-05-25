@@ -109,6 +109,23 @@ flowchart TD
 
 ---
 
+## Deploying to Production (Render)
+
+Deploy the backend as a **Web Service** (Python) and the frontend as a **Static Site** (or a second Web Service running the Vite dev server). Two environment variables wire them together:
+
+| Variable | Set on | Value |
+|---|---|---|
+| `VITE_API_BASE` | Frontend build environment | Your backend's public URL, e.g. `https://curator-api.onrender.com` |
+| `FRONTEND_URL` | Backend service | Your frontend's public URL, e.g. `https://curator.onrender.com` |
+
+**Why both?**
+- `VITE_API_BASE` is baked into the frontend JS bundle at build time by Vite (`import.meta.env.VITE_API_BASE`). Without it the frontend calls `localhost:8000`, which doesn't exist in production.
+- `FRONTEND_URL` is read by the FastAPI backend at startup to add your deployed frontend origin to the CORS allowlist. Without it the browser blocks the SSE stream as a cross-origin request. Accepts a comma-separated list for multiple origins (e.g. a preview deploy and a production domain).
+
+Also add `LASTFM_API_KEY` and `CEREBRAS_API_KEY` to the backend service's environment variables — never commit `.env` to the repo.
+
+---
+
 ## Running with Docker
 
 The fastest path. Docker and Docker Compose are the only prerequisites.

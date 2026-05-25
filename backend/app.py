@@ -8,6 +8,7 @@ node completes, so the frontend sees live progress:
 """
 
 import json
+import os
 from dotenv import load_dotenv
 load_dotenv()  # must load env vars before the graph import triggers Cerebras init
 
@@ -26,9 +27,20 @@ from agents.nodes import MAX_TRACKS_PER_ARTIST
 
 app = FastAPI(title="VibeMusic")
 
+_ORIGINS = ["http://localhost:5173", "http://localhost:3000"]
+
+# Allow one or more production frontend URLs via FRONTEND_URL.
+# Accepts a comma-separated list so multiple origins (e.g. preview deploys)
+# can be added without changing code.
+_frontend_url = os.getenv("FRONTEND_URL", "")
+for _origin in _frontend_url.split(","):
+    _origin = _origin.strip()
+    if _origin:
+        _ORIGINS.append(_origin)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
     allow_credentials=True,
