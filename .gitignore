@@ -1,0 +1,26 @@
+# Secrets — never commit real keys
+.env
+.env.local
+.env.*.local
+
+# .env.example is intentionally NOT ignored — it contains no real keys
+# and should be committed so new contributors know what vars to set.
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/

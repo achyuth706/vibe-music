@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0c0a10;
+    color: #f0ead6;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar — fits the dark theme */
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0c0a10; }
+  ::-webkit-scrollbar-thumb { background: #3a3448; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6b6478; }
+}
+
+@layer utilities {
+  /* Gradient text — used for the "CURATOR" wordmark */
+  .gradient-text {
+    background: linear-gradient(135deg, #f4a443 0%, #c490ff 60%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Film-grain texture overlay via SVG turbulence */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    animation: grain-shift 0.5s steps(1) infinite;
+  }
+
+  @keyframes grain-shift {
+    0%   { transform: translate(0, 0); }
+    10%  { transform: translate(-2px, -3px); }
+    20%  { transform: translate(3px, 1px); }
+    30%  { transform: translate(-1px, 4px); }
+    40%  { transform: translate(2px, -1px); }
+    50%  { transform: translate(-3px, 2px); }
+    60%  { transform: translate(1px, -4px); }
+    70%  { transform: translate(3px, 3px); }
+    80%  { transform: translate(-2px, -1px); }
+    90%  { transform: translate(1px, 2px); }
+    100% { transform: translate(-1px, -2px); }
+  }
+
+  /* Shimmer sweep on active agent cards */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(244, 164, 67, 0.06) 45%,
+      rgba(155, 109, 255, 0.06) 55%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-sweep 2s linear infinite;
+  }
+
+  @keyframes shimmer-sweep {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}

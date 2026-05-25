@@ -1,0 +1,9 @@
+# Never needed in the image
+node_modules
+dist
+
+# Secrets
+.env
+
+# Misc
+*.md

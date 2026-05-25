@@ -1,0 +1,19 @@
+# Secrets — never bake into images
+.env
+
+# Python build artifacts
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+
+# Frontend build artifacts (not needed for the backend image)
+frontend/node_modules
+frontend/dist
+
+# Misc
+.git
+.gitignore
+*.md

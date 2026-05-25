@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      # Context is the project root, not ./backend, because the backend
+      # imports agents/ and mcp_server/ which live at the root level.
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    # Secrets are read from the root .env file at runtime and injected as
+    # environment variables. The .env file itself is never copied into the image.
+    env_file:
+      - .env
+
+  frontend:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+# Note: the MCP server (mcp_server/server.py) is NOT containerized separately.
+# Its tool functions (lastfm.py, deezer.py) are imported directly as Python
+# modules by the agents — they are not run as a standalone network process.
+# Containerizing a server that nothing connects to over the network would be
+# pointless; the code is already included in the backend image.
